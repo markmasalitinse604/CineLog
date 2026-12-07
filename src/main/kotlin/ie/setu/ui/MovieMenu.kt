@@ -12,7 +12,11 @@ class MovieMenu(private val movieService: MovieService) : Menu("Movies") {
         MenuOption("List all movies", ::listAll),
         MenuOption("Add a movie", ::add),
         MenuOption("Update a movie", ::update),
-        MenuOption("Delete a movie", ::delete)
+        MenuOption("Delete a movie", ::delete),
+        MenuOption("Search by title", ::searchByTitle),
+        MenuOption("Search by director", ::searchByDirector),
+        MenuOption("Filter by genre", ::filterByGenre),
+        MenuOption("Filter by decade", ::filterByDecade)
     )
 
     private fun listAll() = show(movieService.sortedByYear(), "There are no movies yet.")
@@ -64,6 +68,22 @@ class MovieMenu(private val movieService: MovieService) : Menu("Movies") {
         Messages.success("Deleted \"${movie.title}\".")
     }
 
+    private fun searchByTitle() =
+        show(movieService.searchByTitle(ScannerInput.readNonBlank("Title contains: ")), "No movies match.")
+
+    private fun searchByDirector() =
+        show(movieService.searchByDirector(ScannerInput.readNonBlank("Director contains: ")), "No movies match.")
+
+    private fun filterByGenre() {
+        val genre = readGenre()
+        show(movieService.filterByGenre(genre), "No ${genre.displayName} movies.")
+    }
+
+    private fun filterByDecade() {
+        val year = ScannerInput.readIntInRange("Decade (e.g. 1990): ", Validation.MIN_YEAR..MAX_DECADE)
+        show(movieService.filterByDecade(year), "No movies from that decade.")
+    }
+
     private fun selectMovie(): Movie? {
         if (movieService.isEmpty()) {
             Messages.info("There are no movies yet.")
@@ -79,13 +99,13 @@ class MovieMenu(private val movieService: MovieService) : Menu("Movies") {
 
     private fun show(movies: List<Movie>, emptyMessage: String) = printRows(movies, emptyMessage) { it.toRow() }
 
-    private fun readYear(): Int = ScannerInput.readIntInRange("Year: ", Validation.MIN_YEAR..MAX_YEAR)
+    private fun readYear(): Int = ScannerInput.readIntInRange("Year: ", Validation.MIN_YEAR..MAX_DECADE)
 
     private fun readRuntime(): Int = ScannerInput.readIntInRange("Runtime in minutes: ", 1..Validation.MAX_RUNTIME)
 
     private fun readGenre(): Genre = ScannerInput.readChoice("Genre: ", Genre.entries) { it.displayName }
 
     private companion object {
-        const val MAX_YEAR = 2100
+        const val MAX_DECADE = 2100
     }
 }
