@@ -168,6 +168,11 @@ $dokka.location:ie.setu.ui/ScannerInput/readYesNo/#kotlin.String/PointingToDecla
 $dokka.location:ie.setu.ui/WatchlistMenu///PointingToDeclaration/-cine-log/ie.setu.ui/-watchlist-menu/index.html
 $dokka.location:ie.setu.ui/WatchlistMenu/WatchlistMenu/#ie.setu.services.WatchlistService#ie.setu.services.WatchlistEntryService#ie.setu.services.MovieService/PointingToDeclaration/-cine-log/ie.setu.ui/-watchlist-menu/-watchlist-menu.html
 $dokka.location:ie.setu.utils////PointingToDeclaration/-cine-log/ie.setu.utils/index.html
+$dokka.location:ie.setu.utils/SeedData///PointingToDeclaration/-cine-log/ie.setu.utils/-seed-data/index.html
+$dokka.location:ie.setu.utils/SeedData/entries/#/PointingToDeclaration/-cine-log/ie.setu.utils/-seed-data/entries.html
+$dokka.location:ie.setu.utils/SeedData/loadInto/#ie.setu.services.MovieService#ie.setu.services.WatchlistService#ie.setu.services.WatchlistEntryService/PointingToDeclaration/-cine-log/ie.setu.utils/-seed-data/load-into.html
+$dokka.location:ie.setu.utils/SeedData/movies/#/PointingToDeclaration/-cine-log/ie.setu.utils/-seed-data/movies.html
+$dokka.location:ie.setu.utils/SeedData/watchlists/#/PointingToDeclaration/-cine-log/ie.setu.utils/-seed-data/watchlists.html
 $dokka.location:ie.setu.utils/Validation///PointingToDeclaration/-cine-log/ie.setu.utils/-validation/index.html
 $dokka.location:ie.setu.utils/Validation/MAX_DESCRIPTION_LENGTH/#/PointingToDeclaration/-cine-log/ie.setu.utils/-validation/-m-a-x_-d-e-s-c-r-i-p-t-i-o-n_-l-e-n-g-t-h.html
 $dokka.location:ie.setu.utils/Validation/MAX_NAME_LENGTH/#/PointingToDeclaration/-cine-log/ie.setu.utils/-validation/-m-a-x_-n-a-m-e_-l-e-n-g-t-h.html
