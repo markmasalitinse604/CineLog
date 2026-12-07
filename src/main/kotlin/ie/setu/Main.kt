@@ -5,6 +5,7 @@ import ie.setu.models.Watchlist
 import ie.setu.models.WatchlistEntry
 import ie.setu.persistence.JSONSerializer
 import ie.setu.services.MovieService
+import ie.setu.services.ReportService
 import ie.setu.services.WatchlistEntryService
 import ie.setu.services.WatchlistService
 import ie.setu.ui.EndOfInputException
@@ -23,6 +24,7 @@ fun main() {
         movieService,
         watchlistService
     )
+    val reportService = ReportService(movieService, watchlistService, entryService)
     val saveAll = { listOf(movieService, watchlistService, entryService).all { it.store() } }
 
     println("Welcome to CineLog - your movies and watchlists.")
@@ -32,7 +34,7 @@ fun main() {
     }
 
     try {
-        MainMenu(movieService, watchlistService, entryService, saveAll).run()
+        MainMenu(movieService, watchlistService, entryService, reportService, saveAll).run()
     } catch (ignored: EndOfInputException) {
         println()
     }
