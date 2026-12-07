@@ -47,6 +47,11 @@ $dokka.location:ie.setu.services/MovieService///PointingToDeclaration/-cine-log
 $dokka.location:ie.setu.services/MovieService/MovieService/#ie.setu.persistence.Serializer[ie.setu.models.Movie]#kotlin.Int/PointingToDeclaration/-cine-log/ie.setu.services/-movie-service/-movie-service.html
 $dokka.location:ie.setu.services/MovieService/add/#kotlin.String#kotlin.Int#kotlin.String#ie.setu.models.Genre#kotlin.Int/PointingToDeclaration/-cine-log/ie.setu.services/-movie-service/add.html
 $dokka.location:ie.setu.services/MovieService/delete/#kotlin.Int/PointingToDeclaration/-cine-log/ie.setu.services/-movie-service/delete.html
+$dokka.location:ie.setu.services/MovieService/filterByDecade/#kotlin.Int/PointingToDeclaration/-cine-log/ie.setu.services/-movie-service/filter-by-decade.html
+$dokka.location:ie.setu.services/MovieService/filterByGenre/#ie.setu.models.Genre/PointingToDeclaration/-cine-log/ie.setu.services/-movie-service/filter-by-genre.html
+$dokka.location:ie.setu.services/MovieService/filterByMaxRuntime/#kotlin.Int/PointingToDeclaration/-cine-log/ie.setu.services/-movie-service/filter-by-max-runtime.html
+$dokka.location:ie.setu.services/MovieService/searchByDirector/#kotlin.String/PointingToDeclaration/-cine-log/ie.setu.services/-movie-service/search-by-director.html
+$dokka.location:ie.setu.services/MovieService/searchByTitle/#kotlin.String/PointingToDeclaration/-cine-log/ie.setu.services/-movie-service/search-by-title.html
 $dokka.location:ie.setu.services/MovieService/sortedByYear/#/PointingToDeclaration/-cine-log/ie.setu.services/-movie-service/sorted-by-year.html
 $dokka.location:ie.setu.services/MovieService/update/#ie.setu.models.Movie/PointingToDeclaration/-cine-log/ie.setu.services/-movie-service/update.html
 $dokka.location:ie.setu.ui////PointingToDeclaration/-cine-log/ie.setu.ui/index.html
