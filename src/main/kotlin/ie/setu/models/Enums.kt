@@ -14,3 +14,12 @@ enum class Genre(val displayName: String) {
     THRILLER("Thriller"),
     DOCUMENTARY("Documentary")
 }
+
+/** Possible type of movie status with users output. */
+@Serializable
+enum class WatchStatus(val displayName: String) {
+    PLANNED("Planned"),
+    WATCHING("Watching"),
+    WATCHED("Watched"),
+    DROPPED("Dropped")
+}

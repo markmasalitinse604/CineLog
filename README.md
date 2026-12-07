@@ -9,6 +9,10 @@ CineLog is a Kotlin console app for keeping track of movies and the watchlists t
 - movies: add, list, update and delete (title, year, director, genre, runtime)
 - search movies by title or director
 - filter movies by genre or by decade
+- watchlists: create, list, update and delete
+- add movies to watchlists, one movie can be in many lists (many-to-many)
+- set status (planned, watching, watched, dropped) and rating 1-10
+- see in which lists a movie is, deleting a movie or a list also removes its entries
 - all data is saved to json files in `data/`
 
 ## Getting started

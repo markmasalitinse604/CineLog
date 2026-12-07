@@ -2,13 +2,19 @@ package ie.setu.ui
 
 import ie.setu.models.Movie
 import ie.setu.models.Watchlist
+import ie.setu.models.WatchlistItem
 
 fun Movie.toRow(): String =
     "%3d | %-32s | %4d | %-22s | %-11s | %3d min".format(id, title, year, director, genre.displayName, runtimeMinutes)
 
-fun Watchlist.toRow(): String {
+fun Watchlist.toRow(movieCount: Int): String {
     val details = if (description.isBlank()) "" else " - $description"
-    return "%3d | %s%s".format(id, name, details)
+    return "%3d | %s (%d movies)%s".format(id, name, movieCount, details)
+}
+
+fun WatchlistItem.toRow(): String {
+    val rating = entry.rating?.let { "$it/10" } ?: "-"
+    return "entry %3d | %-32s | %-9s | %5s".format(entry.id, movie.title, entry.status.displayName, rating)
 }
 
 fun <T> printRows(rows: List<T>, emptyMessage: String, toRow: (T) -> String) {
