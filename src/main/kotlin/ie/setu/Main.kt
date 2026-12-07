@@ -11,6 +11,8 @@ import ie.setu.services.WatchlistService
 import ie.setu.ui.EndOfInputException
 import ie.setu.ui.MainMenu
 import ie.setu.ui.Messages
+import ie.setu.ui.ScannerInput
+import ie.setu.utils.SeedData
 import java.io.File
 
 private val dataDir = File("data")
@@ -34,6 +36,9 @@ fun main() {
     }
 
     try {
+        if (movieService.isEmpty() && ScannerInput.readYesNo("No movies yet. Load sample data? (y/n): ")) {
+            SeedData.loadInto(movieService, watchlistService, entryService)
+        }
         MainMenu(movieService, watchlistService, entryService, reportService, saveAll).run()
     } catch (ignored: EndOfInputException) {
         println()
