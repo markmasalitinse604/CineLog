@@ -25,6 +25,20 @@ class MovieService(serializer: Serializer<Movie>, private val currentYear: Int =
     /** Deleting movie only without changes in lists (using by WatchlistEntryService). */
     fun delete(id: Int): Boolean = removeById(id)
 
+    fun searchByTitle(query: String): List<Movie> = searchBy(query) { it.title }
+
+    fun searchByDirector(query: String): List<Movie> = searchBy(query) { it.director }
+
+    fun filterByGenre(genre: Genre): List<Movie> = items.filter { it.genre == genre }
+
+    /** Released movies in decade. */
+    fun filterByDecade(year: Int): List<Movie> {
+        val start = year / DECADE * DECADE
+        return items.filter { it.year in start until start + DECADE }
+    }
+
+    fun filterByMaxRuntime(maxMinutes: Int): List<Movie> = items.filter { it.runtimeMinutes <= maxMinutes }
+
     fun sortedByYear(): List<Movie> = items.sortedWith(compareBy({ it.year }, { it.title }))
 
     private fun isValid(movie: Movie): Boolean = Validation.isValidName(movie.title) &&
@@ -34,5 +48,9 @@ class MovieService(serializer: Serializer<Movie>, private val currentYear: Int =
 
     private fun isDuplicate(movie: Movie): Boolean = items.any {
         it.id != movie.id && it.year == movie.year && it.title.equals(movie.title, ignoreCase = true)
+    }
+
+    private companion object {
+        const val DECADE = 10
     }
 }

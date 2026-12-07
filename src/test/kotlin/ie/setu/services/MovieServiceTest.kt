@@ -155,6 +155,60 @@ class MovieServiceTest {
     }
 
     @Nested
+    inner class SearchingAndFiltering {
+        @Test
+        fun `searching by title ignores case and matches part of the title`() {
+            val found = movies.searchByTitle("INCEP")
+
+            assertEquals(listOf("Inception"), found.map { it.title })
+        }
+
+        @Test
+        fun `searching with a blank query returns nothing`() {
+            assertTrue(movies.searchByTitle("   ").isEmpty())
+        }
+
+        @Test
+        fun `searching for a title that does not exist returns nothing`() {
+            assertTrue(movies.searchByTitle("Titanic").isEmpty())
+        }
+
+        @Test
+        fun `searching by director finds all of that director's movies`() {
+            val found = movies.searchByDirector("ridley")
+
+            assertEquals(setOf("Alien", "Gladiator"), found.map { it.title }.toSet())
+        }
+
+        @Test
+        fun `filtering by genre returns only that genre`() {
+            assertEquals(listOf("Up"), movies.filterByGenre(Genre.ANIMATION).map { it.title })
+            assertTrue(movies.filterByGenre(Genre.COMEDY).isEmpty())
+        }
+
+        @Test
+        fun `filtering by decade accepts any year inside the decade`() {
+            val fromStart = movies.filterByDecade(2000).map { it.title }.toSet()
+            val fromMiddle = movies.filterByDecade(2005).map { it.title }.toSet()
+
+            assertEquals(setOf("Up", "Gladiator"), fromStart)
+            assertEquals(fromStart, fromMiddle)
+        }
+
+        @Test
+        fun `filtering by max runtime includes movies exactly at the limit`() {
+            val found = movies.filterByMaxRuntime(117)
+
+            assertEquals(setOf("Up", "Alien"), found.map { it.title }.toSet())
+        }
+
+        @Test
+        fun `sorting by year lists the oldest movie first`() {
+            assertEquals(listOf(1979, 2000, 2009, 2010), movies.sortedByYear().map { it.year })
+        }
+    }
+
+    @Nested
     inner class Persistence {
         @Test
         fun `stored movies are loaded back by a new service`() {
