@@ -2,8 +2,10 @@ package ie.setu
 
 import ie.setu.models.Movie
 import ie.setu.models.Watchlist
+import ie.setu.models.WatchlistEntry
 import ie.setu.persistence.JSONSerializer
 import ie.setu.services.MovieService
+import ie.setu.services.WatchlistEntryService
 import ie.setu.services.WatchlistService
 import ie.setu.ui.EndOfInputException
 import ie.setu.ui.MainMenu
@@ -16,17 +18,21 @@ private val dataDir = File("data")
 fun main() {
     val movieService = MovieService(JSONSerializer(File(dataDir, "movies.json"), Movie.serializer()))
     val watchlistService = WatchlistService(JSONSerializer(File(dataDir, "watchlists.json"), Watchlist.serializer()))
-    val saveAll = { listOf(movieService, watchlistService).all { it.store() } }
+    val entryService = WatchlistEntryService(
+        JSONSerializer(File(dataDir, "entries.json"), WatchlistEntry.serializer()),
+        movieService,
+        watchlistService
+    )
+    val saveAll = { listOf(movieService, watchlistService, entryService).all { it.store() } }
 
     println("Welcome to CineLog - your movies and watchlists.")
-    if (!listOf(movieService, watchlistService).all { it.load() }) {
+    if (!listOf(movieService, watchlistService, entryService).all { it.load() }) {
         Messages.error("Saved data could not be read, so CineLog is starting empty.")
-        movieService.replaceAll(emptyList())
-        watchlistService.replaceAll(emptyList())
+        listOf(movieService, watchlistService, entryService).forEach { it.replaceAll(emptyList()) }
     }
 
     try {
-        MainMenu(movieService, watchlistService, saveAll).run()
+        MainMenu(movieService, watchlistService, entryService, saveAll).run()
     } catch (ignored: EndOfInputException) {
         println()
     }

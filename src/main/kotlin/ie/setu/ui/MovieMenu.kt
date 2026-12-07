@@ -3,10 +3,12 @@ package ie.setu.ui
 import ie.setu.models.Genre
 import ie.setu.models.Movie
 import ie.setu.services.MovieService
+import ie.setu.services.WatchlistEntryService
 import ie.setu.utils.Validation
 
 /** Movie menu, just ask user and call the matching method of MovieService. */
-class MovieMenu(private val movieService: MovieService) : Menu("Movies") {
+class MovieMenu(private val movieService: MovieService, private val entryService: WatchlistEntryService) :
+    Menu("Movies") {
 
     override val options = listOf(
         MenuOption("List all movies", ::listAll),
@@ -16,7 +18,8 @@ class MovieMenu(private val movieService: MovieService) : Menu("Movies") {
         MenuOption("Search by title", ::searchByTitle),
         MenuOption("Search by director", ::searchByDirector),
         MenuOption("Filter by genre", ::filterByGenre),
-        MenuOption("Filter by decade", ::filterByDecade)
+        MenuOption("Filter by decade", ::filterByDecade),
+        MenuOption("Show the watchlists a movie is in", ::showWatchlists)
     )
 
     private fun listAll() = show(movieService.sortedByYear(), "There are no movies yet.")
@@ -60,11 +63,13 @@ class MovieMenu(private val movieService: MovieService) : Menu("Movies") {
 
     private fun delete() {
         val movie = selectMovie() ?: return
-        if (!ScannerInput.readYesNo("Delete \"${movie.title}\"? (y/n): ")) {
+        val entryCount = entryService.entriesForMovie(movie.id).size
+        val warning = if (entryCount > 0) " It will also be removed from $entryCount watchlist(s)." else ""
+        if (!ScannerInput.readYesNo("Delete \"${movie.title}\"?$warning (y/n): ")) {
             Messages.info("Nothing deleted.")
             return
         }
-        movieService.delete(movie.id)
+        entryService.deleteMovie(movie.id)
         Messages.success("Deleted \"${movie.title}\".")
     }
 
@@ -82,6 +87,12 @@ class MovieMenu(private val movieService: MovieService) : Menu("Movies") {
     private fun filterByDecade() {
         val year = ScannerInput.readIntInRange("Decade (e.g. 1990): ", Validation.MIN_YEAR..MAX_DECADE)
         show(movieService.filterByDecade(year), "No movies from that decade.")
+    }
+
+    private fun showWatchlists() {
+        val movie = selectMovie() ?: return
+        val lists = entryService.watchlistsContaining(movie.id)
+        printRows(lists, "\"${movie.title}\" is not in any watchlist.") { "  - ${it.name}" }
     }
 
     private fun selectMovie(): Movie? {
