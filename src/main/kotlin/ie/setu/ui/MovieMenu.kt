@@ -1,0 +1,91 @@
+package ie.setu.ui
+
+import ie.setu.models.Genre
+import ie.setu.models.Movie
+import ie.setu.services.MovieService
+import ie.setu.utils.Validation
+
+/** Movie menu, just ask user and call the matching method of MovieService. */
+class MovieMenu(private val movieService: MovieService) : Menu("Movies") {
+
+    override val options = listOf(
+        MenuOption("List all movies", ::listAll),
+        MenuOption("Add a movie", ::add),
+        MenuOption("Update a movie", ::update),
+        MenuOption("Delete a movie", ::delete)
+    )
+
+    private fun listAll() = show(movieService.sortedByYear(), "There are no movies yet.")
+
+    private fun add() {
+        val title = ScannerInput.readNonBlank("Title: ")
+        val year = readYear()
+        val director = ScannerInput.readNonBlank("Director: ")
+        val genre = readGenre()
+        val runtime = readRuntime()
+        val movie = movieService.add(title, year, director, genre, runtime)
+        if (movie != null) {
+            Messages.success("Added \"${movie.title}\" with id ${movie.id}.")
+        } else {
+            Messages.error("\"$title\" ($year) is already in the catalogue, or a value is invalid.")
+        }
+    }
+
+    private fun update() {
+        val movie = selectMovie() ?: return
+        Messages.info("Press Enter to keep the current value.")
+        val title = ScannerInput.readLine("Title [${movie.title}]: ").ifBlank { movie.title }
+        val year = ScannerInput.readOptionalInt("Year [${movie.year}]: ") ?: movie.year
+        val director = ScannerInput.readLine("Director [${movie.director}]: ").ifBlank { movie.director }
+        val changeGenre = ScannerInput.readYesNo("Change genre (${movie.genre.displayName})? (y/n): ")
+        val genre = if (changeGenre) readGenre() else movie.genre
+        val runtime = ScannerInput.readOptionalInt("Runtime [${movie.runtimeMinutes}]: ") ?: movie.runtimeMinutes
+        val updated = movie.copy(
+            title = title,
+            year = year,
+            director = director,
+            genre = genre,
+            runtimeMinutes = runtime
+        )
+        if (movieService.update(updated)) {
+            Messages.success("Movie updated.")
+        } else {
+            Messages.error("Not updated: a value is invalid or it duplicates another movie.")
+        }
+    }
+
+    private fun delete() {
+        val movie = selectMovie() ?: return
+        if (!ScannerInput.readYesNo("Delete \"${movie.title}\"? (y/n): ")) {
+            Messages.info("Nothing deleted.")
+            return
+        }
+        movieService.delete(movie.id)
+        Messages.success("Deleted \"${movie.title}\".")
+    }
+
+    private fun selectMovie(): Movie? {
+        if (movieService.isEmpty()) {
+            Messages.info("There are no movies yet.")
+            return null
+        }
+        listAll()
+        val id = ScannerInput.readInt("Movie id: ")
+        return movieService.findById(id) ?: run {
+            Messages.error("There is no movie with id $id.")
+            null
+        }
+    }
+
+    private fun show(movies: List<Movie>, emptyMessage: String) = printRows(movies, emptyMessage) { it.toRow() }
+
+    private fun readYear(): Int = ScannerInput.readIntInRange("Year: ", Validation.MIN_YEAR..MAX_YEAR)
+
+    private fun readRuntime(): Int = ScannerInput.readIntInRange("Runtime in minutes: ", 1..Validation.MAX_RUNTIME)
+
+    private fun readGenre(): Genre = ScannerInput.readChoice("Genre: ", Genre.entries) { it.displayName }
+
+    private companion object {
+        const val MAX_YEAR = 2100
+    }
+}
