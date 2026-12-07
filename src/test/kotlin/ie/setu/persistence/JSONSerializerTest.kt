@@ -2,6 +2,8 @@ package ie.setu.persistence
 
 import ie.setu.models.Genre
 import ie.setu.models.Movie
+import ie.setu.models.WatchStatus
+import ie.setu.models.WatchlistEntry
 import kotlinx.serialization.SerializationException
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertThrows
@@ -27,6 +29,19 @@ class JSONSerializerTest {
         serializer.write(movies)
 
         assertEquals(movies, serializer.read())
+    }
+
+    @Test
+    fun `entries keep their status and a missing rating`() {
+        val entries = listOf(
+            WatchlistEntry(1, 1, 1, WatchStatus.WATCHED, 9),
+            WatchlistEntry(2, 1, 2, WatchStatus.PLANNED, null)
+        )
+        val serializer = JSONSerializer(File(tempDir, "entries.json"), WatchlistEntry.serializer())
+
+        serializer.write(entries)
+
+        assertEquals(entries, serializer.read())
     }
 
     @Test
