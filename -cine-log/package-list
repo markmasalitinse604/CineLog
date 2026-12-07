@@ -24,6 +24,11 @@ $dokka.location:ie.setu.models/Movie/id/#/PointingToDeclaration/-cine-log/ie.se
 $dokka.location:ie.setu.models/Movie/runtimeMinutes/#/PointingToDeclaration/-cine-log/ie.setu.models/-movie/runtime-minutes.html
 $dokka.location:ie.setu.models/Movie/title/#/PointingToDeclaration/-cine-log/ie.setu.models/-movie/title.html
 $dokka.location:ie.setu.models/Movie/year/#/PointingToDeclaration/-cine-log/ie.setu.models/-movie/year.html
+$dokka.location:ie.setu.models/RatedMovie///PointingToDeclaration/-cine-log/ie.setu.models/-rated-movie/index.html
+$dokka.location:ie.setu.models/RatedMovie/RatedMovie/#ie.setu.models.Movie#kotlin.Double#kotlin.Int/PointingToDeclaration/-cine-log/ie.setu.models/-rated-movie/-rated-movie.html
+$dokka.location:ie.setu.models/RatedMovie/averageRating/#/PointingToDeclaration/-cine-log/ie.setu.models/-rated-movie/average-rating.html
+$dokka.location:ie.setu.models/RatedMovie/movie/#/PointingToDeclaration/-cine-log/ie.setu.models/-rated-movie/movie.html
+$dokka.location:ie.setu.models/RatedMovie/ratingCount/#/PointingToDeclaration/-cine-log/ie.setu.models/-rated-movie/rating-count.html
 $dokka.location:ie.setu.models/WatchStatus.DROPPED///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-cine-log/ie.setu.models/-watch-status/-d-r-o-p-p-e-d/index.html
 $dokka.location:ie.setu.models/WatchStatus.PLANNED///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-cine-log/ie.setu.models/-watch-status/-p-l-a-n-n-e-d/index.html
 $dokka.location:ie.setu.models/WatchStatus.WATCHED///PointingToDeclaration/{"org.jetbrains.dokka.links.EnumEntryDRIExtra":{"key":"org.jetbrains.dokka.links.EnumEntryDRIExtra"}}-cine-log/ie.setu.models/-watch-status/-w-a-t-c-h-e-d/index.html
@@ -49,6 +54,15 @@ $dokka.location:ie.setu.models/WatchlistItem///PointingToDeclaration/-cine-log/
 $dokka.location:ie.setu.models/WatchlistItem/WatchlistItem/#ie.setu.models.WatchlistEntry#ie.setu.models.Movie/PointingToDeclaration/-cine-log/ie.setu.models/-watchlist-item/-watchlist-item.html
 $dokka.location:ie.setu.models/WatchlistItem/entry/#/PointingToDeclaration/-cine-log/ie.setu.models/-watchlist-item/entry.html
 $dokka.location:ie.setu.models/WatchlistItem/movie/#/PointingToDeclaration/-cine-log/ie.setu.models/-watchlist-item/movie.html
+$dokka.location:ie.setu.models/WatchlistSummary///PointingToDeclaration/-cine-log/ie.setu.models/-watchlist-summary/index.html
+$dokka.location:ie.setu.models/WatchlistSummary/WatchlistSummary/#ie.setu.models.Watchlist#kotlin.Int#kotlin.collections.Map[ie.setu.models.WatchStatus,kotlin.Int]#kotlin.Int#kotlin.Int#kotlin.Double?/PointingToDeclaration/-cine-log/ie.setu.models/-watchlist-summary/-watchlist-summary.html
+$dokka.location:ie.setu.models/WatchlistSummary/averageRating/#/PointingToDeclaration/-cine-log/ie.setu.models/-watchlist-summary/average-rating.html
+$dokka.location:ie.setu.models/WatchlistSummary/completionPercent/#/PointingToDeclaration/-cine-log/ie.setu.models/-watchlist-summary/completion-percent.html
+$dokka.location:ie.setu.models/WatchlistSummary/countByStatus/#/PointingToDeclaration/-cine-log/ie.setu.models/-watchlist-summary/count-by-status.html
+$dokka.location:ie.setu.models/WatchlistSummary/remainingRuntimeMinutes/#/PointingToDeclaration/-cine-log/ie.setu.models/-watchlist-summary/remaining-runtime-minutes.html
+$dokka.location:ie.setu.models/WatchlistSummary/totalMovies/#/PointingToDeclaration/-cine-log/ie.setu.models/-watchlist-summary/total-movies.html
+$dokka.location:ie.setu.models/WatchlistSummary/totalRuntimeMinutes/#/PointingToDeclaration/-cine-log/ie.setu.models/-watchlist-summary/total-runtime-minutes.html
+$dokka.location:ie.setu.models/WatchlistSummary/watchlist/#/PointingToDeclaration/-cine-log/ie.setu.models/-watchlist-summary/watchlist.html
 $dokka.location:ie.setu.persistence////PointingToDeclaration/-cine-log/ie.setu.persistence/index.html
 $dokka.location:ie.setu.persistence/JSONSerializer///PointingToDeclaration/-cine-log/ie.setu.persistence/-j-s-o-n-serializer/index.html
 $dokka.location:ie.setu.persistence/JSONSerializer/JSONSerializer/#java.io.File#kotlinx.serialization.KSerializer[TypeParam(bounds=[kotlin.Any?])]/PointingToDeclaration/-cine-log/ie.setu.persistence/-j-s-o-n-serializer/-j-s-o-n-serializer.html
@@ -90,6 +104,12 @@ $dokka.location:ie.setu.services/MovieService/searchByDirector/#kotlin.String/Po
 $dokka.location:ie.setu.services/MovieService/searchByTitle/#kotlin.String/PointingToDeclaration/-cine-log/ie.setu.services/-movie-service/search-by-title.html
 $dokka.location:ie.setu.services/MovieService/sortedByYear/#/PointingToDeclaration/-cine-log/ie.setu.services/-movie-service/sorted-by-year.html
 $dokka.location:ie.setu.services/MovieService/update/#ie.setu.models.Movie/PointingToDeclaration/-cine-log/ie.setu.services/-movie-service/update.html
+$dokka.location:ie.setu.services/ReportService///PointingToDeclaration/-cine-log/ie.setu.services/-report-service/index.html
+$dokka.location:ie.setu.services/ReportService/ReportService/#ie.setu.services.MovieService#ie.setu.services.WatchlistService#ie.setu.services.WatchlistEntryService/PointingToDeclaration/-cine-log/ie.setu.services/-report-service/-report-service.html
+$dokka.location:ie.setu.services/ReportService/droppedMovies/#/PointingToDeclaration/-cine-log/ie.setu.services/-report-service/dropped-movies.html
+$dokka.location:ie.setu.services/ReportService/moviesNotInAnyWatchlist/#/PointingToDeclaration/-cine-log/ie.setu.services/-report-service/movies-not-in-any-watchlist.html
+$dokka.location:ie.setu.services/ReportService/topRatedMovies/#kotlin.Int/PointingToDeclaration/-cine-log/ie.setu.services/-report-service/top-rated-movies.html
+$dokka.location:ie.setu.services/ReportService/watchlistSummary/#kotlin.Int/PointingToDeclaration/-cine-log/ie.setu.services/-report-service/watchlist-summary.html
 $dokka.location:ie.setu.services/WatchlistEntryService///PointingToDeclaration/-cine-log/ie.setu.services/-watchlist-entry-service/index.html
 $dokka.location:ie.setu.services/WatchlistEntryService/WatchlistEntryService/#ie.setu.persistence.Serializer[ie.setu.models.WatchlistEntry]#ie.setu.services.MovieService#ie.setu.services.WatchlistService/PointingToDeclaration/-cine-log/ie.setu.services/-watchlist-entry-service/-watchlist-entry-service.html
 $dokka.location:ie.setu.services/WatchlistEntryService/addMovieToWatchlist/#kotlin.Int#kotlin.Int#ie.setu.models.WatchStatus#kotlin.Int?/PointingToDeclaration/-cine-log/ie.setu.services/-watchlist-entry-service/add-movie-to-watchlist.html
@@ -109,6 +129,8 @@ $dokka.location:ie.setu.services/WatchlistService/delete/#kotlin.Int/PointingToD
 $dokka.location:ie.setu.services/WatchlistService/searchByName/#kotlin.String/PointingToDeclaration/-cine-log/ie.setu.services/-watchlist-service/search-by-name.html
 $dokka.location:ie.setu.services/WatchlistService/update/#ie.setu.models.Watchlist/PointingToDeclaration/-cine-log/ie.setu.services/-watchlist-service/update.html
 $dokka.location:ie.setu.ui////PointingToDeclaration/-cine-log/ie.setu.ui/index.html
+$dokka.location:ie.setu.ui//formatDuration/#kotlin.Int/PointingToDeclaration/-cine-log/ie.setu.ui/format-duration.html
+$dokka.location:ie.setu.ui//formatRating/#kotlin.Double?/PointingToDeclaration/-cine-log/ie.setu.ui/format-rating.html
 $dokka.location:ie.setu.ui//printRows/#kotlin.collections.List[TypeParam(bounds=[kotlin.Any?])]#kotlin.String#kotlin.Function1[TypeParam(bounds=[kotlin.Any?]),kotlin.String]/PointingToDeclaration/-cine-log/ie.setu.ui/print-rows.html
 $dokka.location:ie.setu.ui//toRow/ie.setu.models.Movie#/PointingToDeclaration/-cine-log/ie.setu.ui/to-row.html
 $dokka.location:ie.setu.ui//toRow/ie.setu.models.Watchlist#kotlin.Int/PointingToDeclaration/-cine-log/ie.setu.ui/to-row.html
@@ -116,7 +138,7 @@ $dokka.location:ie.setu.ui//toRow/ie.setu.models.WatchlistItem#/PointingToDeclar
 $dokka.location:ie.setu.ui/EndOfInputException///PointingToDeclaration/-cine-log/ie.setu.ui/-end-of-input-exception/index.html
 $dokka.location:ie.setu.ui/EndOfInputException/EndOfInputException/#/PointingToDeclaration/-cine-log/ie.setu.ui/-end-of-input-exception/-end-of-input-exception.html
 $dokka.location:ie.setu.ui/MainMenu///PointingToDeclaration/-cine-log/ie.setu.ui/-main-menu/index.html
-$dokka.location:ie.setu.ui/MainMenu/MainMenu/#ie.setu.services.MovieService#ie.setu.services.WatchlistService#ie.setu.services.WatchlistEntryService#kotlin.Function0[kotlin.Boolean]/PointingToDeclaration/-cine-log/ie.setu.ui/-main-menu/-main-menu.html
+$dokka.location:ie.setu.ui/MainMenu/MainMenu/#ie.setu.services.MovieService#ie.setu.services.WatchlistService#ie.setu.services.WatchlistEntryService#ie.setu.services.ReportService#kotlin.Function0[kotlin.Boolean]/PointingToDeclaration/-cine-log/ie.setu.ui/-main-menu/-main-menu.html
 $dokka.location:ie.setu.ui/Menu///PointingToDeclaration/-cine-log/ie.setu.ui/-menu/index.html
 $dokka.location:ie.setu.ui/Menu/Menu/#kotlin.String#kotlin.String/PointingToDeclaration/-cine-log/ie.setu.ui/-menu/-menu.html
 $dokka.location:ie.setu.ui/Menu/run/#/PointingToDeclaration/-cine-log/ie.setu.ui/-menu/run.html
@@ -133,6 +155,8 @@ $dokka.location:ie.setu.ui/Messages/report/#ie.setu.services.EntryResult/Pointin
 $dokka.location:ie.setu.ui/Messages/success/#kotlin.String/PointingToDeclaration/-cine-log/ie.setu.ui/-messages/success.html
 $dokka.location:ie.setu.ui/MovieMenu///PointingToDeclaration/-cine-log/ie.setu.ui/-movie-menu/index.html
 $dokka.location:ie.setu.ui/MovieMenu/MovieMenu/#ie.setu.services.MovieService#ie.setu.services.WatchlistEntryService/PointingToDeclaration/-cine-log/ie.setu.ui/-movie-menu/-movie-menu.html
+$dokka.location:ie.setu.ui/ReportMenu///PointingToDeclaration/-cine-log/ie.setu.ui/-report-menu/index.html
+$dokka.location:ie.setu.ui/ReportMenu/ReportMenu/#ie.setu.services.ReportService#ie.setu.services.WatchlistService/PointingToDeclaration/-cine-log/ie.setu.ui/-report-menu/-report-menu.html
 $dokka.location:ie.setu.ui/ScannerInput///PointingToDeclaration/-cine-log/ie.setu.ui/-scanner-input/index.html
 $dokka.location:ie.setu.ui/ScannerInput/readChoice/#kotlin.String#kotlin.collections.List[TypeParam(bounds=[kotlin.Any?])]#kotlin.Function1[TypeParam(bounds=[kotlin.Any?]),kotlin.String]/PointingToDeclaration/-cine-log/ie.setu.ui/-scanner-input/read-choice.html
 $dokka.location:ie.setu.ui/ScannerInput/readInt/#kotlin.String/PointingToDeclaration/-cine-log/ie.setu.ui/-scanner-input/read-int.html
