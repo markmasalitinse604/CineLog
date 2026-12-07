@@ -36,3 +36,5 @@ java -jar build/libs/cinelog-1.0.0.jar
 | Dokka | `./gradlew dokkaGenerate` (KDoc site in `build/dokka/html`) |
 
 Every push and pull request is built and tested by GitHub Actions.
+
+When a release is published GitHub Actions builds the app and adds the jar to the release.
